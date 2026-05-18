@@ -15,6 +15,93 @@ body {
     color: #333;
 }
 
+/* ===========================
+   MOBILE FIRST BASE STYLES
+   =========================== */
+
+/* Navbar */
+.navbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.nav-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-menu li {
+  position: relative;
+}
+
+.dropdown {
+  display: none;
+  padding-left: 16px;
+}
+
+.nav-menu li:hover .dropdown {
+  display: block;
+}
+
+.search-container {
+  width: 100%;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px;
+}
+
+/* Layout */
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.left-panel {
+  width: 100%;
+  padding: 16px;
+  background: #f8f8f8;
+  order: 1;
+}
+
+.main-content {
+  order: 2;
+  padding: 16px;
+}
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.product-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Footer */
+.footer-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  padding: 24px 16px;
+}
 /* ============================================ */
 /* --- NAVIGATION BAR --- */
 /* ============================================ */
@@ -659,3 +746,108 @@ body {
   color: #aaa;
 }
 
+/* ===========================
+   TABLET AND UP
+   =========================== */
+@media (min-width: 768px) {
+
+  .navbar {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-right {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .nav-menu {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 10px 0;
+    min-width: 180px;
+    z-index: 10;
+  }
+
+  .search-container {
+    width: 240px;
+  }
+
+  /* 2 column product grid */
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Footer 2 columns */
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ===========================
+   DESKTOP AND UP
+   =========================== */
+@media (min-width: 1024px) {
+
+  body {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    grid-template-areas: 
+      "navbar navbar"
+      "sidebar main"
+      "footer footer";
+  }
+
+  .navbar {
+    grid-area: navbar;
+  }
+
+  .left-panel {
+    grid-area: sidebar;
+    position: sticky;
+    top: 80px;
+    height: fit-content;
+    order: 0;
+  }
+
+  .main-content {
+    grid-area: main;
+  }
+
+  .site-footer {
+    grid-area: footer;
+  }
+
+  /* 4-5 column product grid */
+  .product-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .product-grid .product-card:nth-child(5) {
+    /* On 5 item rows, let last item fill */
+    grid-column: span 1;
+  }
+
+  /* Footer 4 columns */
+  .footer-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Hide mobile menu behavior, show dropdowns on hover */
+  .dropdown {
+    display: none;
+  }
+
+  .nav-menu li:hover .dropdown {
+    display: block;
+  }
+}
